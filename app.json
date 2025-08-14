@@ -9,14 +9,29 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app needs your location to show you nearby riders on the map."
+      },
+      "config": {
+        "googleMapsApiKey": "AIzaSyBS6Z6WP0tX_sJ6KWfFJ73pJFF1vHbDTKQ"
+      },
+      "bundleIdentifier": "com.anonymous.ridersmap"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ],
+      "config": {
+        "googleMapsApiKey": "AIzaSyBS6Z6WP0tX_sJ6KWfFJ73pJFF1vHbDTKQ"
+      },
+      "package": "com.anonymous.ridersmap"
     },
     "web": {
       "bundler": "metro",
@@ -33,10 +48,22 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location to show nearby riders."
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "f10af351-08cd-4283-be5d-5b650c975867"
+      }
     }
   }
 }
